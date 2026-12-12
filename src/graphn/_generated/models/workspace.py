@@ -27,6 +27,9 @@ class Workspace:
         created_at (datetime.datetime):
         updated_at (datetime.datetime):
         usage (WorkspaceUsage | Unset):
+        web_search_enabled (bool | Unset): True when gateway web search is in effect for this workspace. A rendering
+            hint (clients should not auto-load remote images in model output), not an authorization input. False when the
+            policy cannot be read.
     """
 
     id: str
@@ -36,6 +39,7 @@ class Workspace:
     created_at: datetime.datetime
     updated_at: datetime.datetime
     usage: WorkspaceUsage | Unset = UNSET
+    web_search_enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,6 +59,8 @@ class Workspace:
         if not isinstance(self.usage, Unset):
             usage = self.usage.to_dict()
 
+        web_search_enabled = self.web_search_enabled
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -69,6 +75,8 @@ class Workspace:
         )
         if usage is not UNSET:
             field_dict["usage"] = usage
+        if web_search_enabled is not UNSET:
+            field_dict["web_search_enabled"] = web_search_enabled
 
         return field_dict
 
@@ -96,6 +104,8 @@ class Workspace:
         else:
             usage = WorkspaceUsage.from_dict(_usage)
 
+        web_search_enabled = d.pop("web_search_enabled", UNSET)
+
         workspace = cls(
             id=id,
             organization_id=organization_id,
@@ -104,6 +114,7 @@ class Workspace:
             created_at=created_at,
             updated_at=updated_at,
             usage=usage,
+            web_search_enabled=web_search_enabled,
         )
 
         workspace.additional_properties = d

@@ -1,27 +1,40 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error import Error
 from ...models.organization_list import OrganizationList
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
-def _get_kwargs() -> dict[str, Any]:
+def _get_kwargs(
+    *,
+    limit: int | Unset = 100,
+    continue_token: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["limit"] = limit
+
+    params["continue_token"] = continue_token
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/organizations",
+        "params": params,
     }
 
     return _kwargs
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | OrganizationList | None:
     if response.status_code == 200:
         response_200 = OrganizationList.from_dict(response.json())
@@ -50,7 +63,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | OrganizationList]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -63,18 +76,31 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    continue_token: str | Unset = UNSET,
 ) -> Response[Error | OrganizationList]:
     """List organizations for the caller
 
+     Returns the caller's organizations ordered by ID. When
+    `continue_token` is present in the response, pass it back to fetch
+    the next page.
+
+    Args:
+        limit (int | Unset):  Default: 100.
+        continue_token (str | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | OrganizationList]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        limit=limit,
+        continue_token=continue_token,
+    )
 
     response = client.get_httpx_client().request(
         **kwargs,
@@ -86,12 +112,22 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    continue_token: str | Unset = UNSET,
 ) -> Error | OrganizationList | None:
     """List organizations for the caller
 
+     Returns the caller's organizations ordered by ID. When
+    `continue_token` is present in the response, pass it back to fetch
+    the next page.
+
+    Args:
+        limit (int | Unset):  Default: 100.
+        continue_token (str | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | OrganizationList
@@ -99,24 +135,39 @@ def sync(
 
     return sync_detailed(
         client=client,
+        limit=limit,
+        continue_token=continue_token,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    continue_token: str | Unset = UNSET,
 ) -> Response[Error | OrganizationList]:
     """List organizations for the caller
 
+     Returns the caller's organizations ordered by ID. When
+    `continue_token` is present in the response, pass it back to fetch
+    the next page.
+
+    Args:
+        limit (int | Unset):  Default: 100.
+        continue_token (str | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | OrganizationList]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        limit=limit,
+        continue_token=continue_token,
+    )
 
     response = await client.get_async_httpx_client().request(**kwargs)
 
@@ -126,12 +177,22 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    continue_token: str | Unset = UNSET,
 ) -> Error | OrganizationList | None:
     """List organizations for the caller
 
+     Returns the caller's organizations ordered by ID. When
+    `continue_token` is present in the response, pass it back to fetch
+    the next page.
+
+    Args:
+        limit (int | Unset):  Default: 100.
+        continue_token (str | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | OrganizationList
@@ -140,5 +201,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            limit=limit,
+            continue_token=continue_token,
         )
     ).parsed

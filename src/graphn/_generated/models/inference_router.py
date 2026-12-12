@@ -22,7 +22,7 @@ T = TypeVar("T", bound="InferenceRouter")
 class InferenceRouter:
     """
     Attributes:
-        id (str): `ir_...` for workspace routers; `auto` for the immutable platform adapter.
+        id (str): `ir_...` for workspace routers; `auto`, `auto:cost` or `auto:intelligence` for a platform router.
         name (str):
         display_name (str):
         scope (InferenceRouterScope):
@@ -31,8 +31,9 @@ class InferenceRouter:
         updated_at (datetime.datetime):
         workspace_id (str | Unset):
         owner_id (str | Unset):
+        description (str | Unset): How a platform router chooses compared with the other Auto modes. Absent on workspace
+            routers.
         draft_revision (InferenceRouterRevision | None | Unset):
-        pending_revision (InferenceRouterRevision | None | Unset):
         active_revision (InferenceRouterRevision | None | Unset):
     """
 
@@ -45,8 +46,8 @@ class InferenceRouter:
     updated_at: datetime.datetime
     workspace_id: str | Unset = UNSET
     owner_id: str | Unset = UNSET
+    description: str | Unset = UNSET
     draft_revision: InferenceRouterRevision | None | Unset = UNSET
-    pending_revision: InferenceRouterRevision | None | Unset = UNSET
     active_revision: InferenceRouterRevision | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -71,6 +72,8 @@ class InferenceRouter:
 
         owner_id = self.owner_id
 
+        description = self.description
+
         draft_revision: dict[str, Any] | None | Unset
         if isinstance(self.draft_revision, Unset):
             draft_revision = UNSET
@@ -78,14 +81,6 @@ class InferenceRouter:
             draft_revision = self.draft_revision.to_dict()
         else:
             draft_revision = self.draft_revision
-
-        pending_revision: dict[str, Any] | None | Unset
-        if isinstance(self.pending_revision, Unset):
-            pending_revision = UNSET
-        elif isinstance(self.pending_revision, InferenceRouterRevision):
-            pending_revision = self.pending_revision.to_dict()
-        else:
-            pending_revision = self.pending_revision
 
         active_revision: dict[str, Any] | None | Unset
         if isinstance(self.active_revision, Unset):
@@ -112,10 +107,10 @@ class InferenceRouter:
             field_dict["workspace_id"] = workspace_id
         if owner_id is not UNSET:
             field_dict["owner_id"] = owner_id
+        if description is not UNSET:
+            field_dict["description"] = description
         if draft_revision is not UNSET:
             field_dict["draft_revision"] = draft_revision
-        if pending_revision is not UNSET:
-            field_dict["pending_revision"] = pending_revision
         if active_revision is not UNSET:
             field_dict["active_revision"] = active_revision
 
@@ -144,6 +139,8 @@ class InferenceRouter:
 
         owner_id = d.pop("owner_id", UNSET)
 
+        description = d.pop("description", UNSET)
+
         def _parse_draft_revision(
             data: object,
         ) -> InferenceRouterRevision | None | Unset:
@@ -162,25 +159,6 @@ class InferenceRouter:
             return cast(InferenceRouterRevision | None | Unset, data)
 
         draft_revision = _parse_draft_revision(d.pop("draft_revision", UNSET))
-
-        def _parse_pending_revision(
-            data: object,
-        ) -> InferenceRouterRevision | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                pending_revision_type_1 = InferenceRouterRevision.from_dict(data)
-
-                return pending_revision_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(InferenceRouterRevision | None | Unset, data)
-
-        pending_revision = _parse_pending_revision(d.pop("pending_revision", UNSET))
 
         def _parse_active_revision(
             data: object,
@@ -211,8 +189,8 @@ class InferenceRouter:
             updated_at=updated_at,
             workspace_id=workspace_id,
             owner_id=owner_id,
+            description=description,
             draft_revision=draft_revision,
-            pending_revision=pending_revision,
             active_revision=active_revision,
         )
 
