@@ -14,29 +14,19 @@ class InferenceRouterValidation:
     """
     Attributes:
         valid (bool):
-        manifest (str):
-        manifest_hash (str):
     """
 
     valid: bool
-    manifest: str
-    manifest_hash: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         valid = self.valid
-
-        manifest = self.manifest
-
-        manifest_hash = self.manifest_hash
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "valid": valid,
-                "manifest": manifest,
-                "manifest_hash": manifest_hash,
             }
         )
 
@@ -47,14 +37,8 @@ class InferenceRouterValidation:
         d = dict(src_dict)
         valid = d.pop("valid")
 
-        manifest = d.pop("manifest")
-
-        manifest_hash = d.pop("manifest_hash")
-
         inference_router_validation = cls(
             valid=valid,
-            manifest=manifest,
-            manifest_hash=manifest_hash,
         )
 
         inference_router_validation.additional_properties = d

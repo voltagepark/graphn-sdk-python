@@ -31,6 +31,8 @@ class GetBillingInvoiceResponse200Invoice:
         period_end (datetime.datetime):
         number (str | Unset):
         hosted_invoice_url (str | Unset):
+        auto_charge_failed (bool | Unset): True when the latest automatic collection attempt failed and the invoice is
+            still open.
         invoice_pdf (str | Unset):
         usage_by_week (list[UsageWeek] | Unset):
     """
@@ -45,6 +47,7 @@ class GetBillingInvoiceResponse200Invoice:
     period_end: datetime.datetime
     number: str | Unset = UNSET
     hosted_invoice_url: str | Unset = UNSET
+    auto_charge_failed: bool | Unset = UNSET
     invoice_pdf: str | Unset = UNSET
     usage_by_week: list[UsageWeek] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -69,6 +72,8 @@ class GetBillingInvoiceResponse200Invoice:
         number = self.number
 
         hosted_invoice_url = self.hosted_invoice_url
+
+        auto_charge_failed = self.auto_charge_failed
 
         invoice_pdf = self.invoice_pdf
 
@@ -97,6 +102,8 @@ class GetBillingInvoiceResponse200Invoice:
             field_dict["number"] = number
         if hosted_invoice_url is not UNSET:
             field_dict["hostedInvoiceUrl"] = hosted_invoice_url
+        if auto_charge_failed is not UNSET:
+            field_dict["autoChargeFailed"] = auto_charge_failed
         if invoice_pdf is not UNSET:
             field_dict["invoicePdf"] = invoice_pdf
         if usage_by_week is not UNSET:
@@ -129,6 +136,8 @@ class GetBillingInvoiceResponse200Invoice:
 
         hosted_invoice_url = d.pop("hostedInvoiceUrl", UNSET)
 
+        auto_charge_failed = d.pop("autoChargeFailed", UNSET)
+
         invoice_pdf = d.pop("invoicePdf", UNSET)
 
         _usage_by_week = d.pop("usageByWeek", UNSET)
@@ -151,6 +160,7 @@ class GetBillingInvoiceResponse200Invoice:
             period_end=period_end,
             number=number,
             hosted_invoice_url=hosted_invoice_url,
+            auto_charge_failed=auto_charge_failed,
             invoice_pdf=invoice_pdf,
             usage_by_week=usage_by_week,
         )

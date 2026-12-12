@@ -38,8 +38,6 @@ class InferenceRouterAnalytics:
         model_breakdown (list[InferenceRouterAnalyticsBreakdown]):
         decision_breakdown (list[InferenceRouterAnalyticsBreakdown]):
         status_breakdown (list[InferenceRouterAnalyticsBreakdown]):
-        shard_breakdown (list[InferenceRouterAnalyticsBreakdown]): Requests attributed to the shard that served them,
-            which differs from the router's primary placement after a failover or during a shard migration.
         shared_candidate_runtime_status (InferenceRouterAnalyticsSharedCandidateRuntimeStatus):
         shared_candidate_runtime_refs_total (int):
         shared_candidate_runtime_refs_included (int):
@@ -56,7 +54,6 @@ class InferenceRouterAnalytics:
     model_breakdown: list[InferenceRouterAnalyticsBreakdown]
     decision_breakdown: list[InferenceRouterAnalyticsBreakdown]
     status_breakdown: list[InferenceRouterAnalyticsBreakdown]
-    shard_breakdown: list[InferenceRouterAnalyticsBreakdown]
     shared_candidate_runtime_status: (
         InferenceRouterAnalyticsSharedCandidateRuntimeStatus
     )
@@ -94,11 +91,6 @@ class InferenceRouterAnalytics:
             status_breakdown_item = status_breakdown_item_data.to_dict()
             status_breakdown.append(status_breakdown_item)
 
-        shard_breakdown = []
-        for shard_breakdown_item_data in self.shard_breakdown:
-            shard_breakdown_item = shard_breakdown_item_data.to_dict()
-            shard_breakdown.append(shard_breakdown_item)
-
         shared_candidate_runtime_status = self.shared_candidate_runtime_status.value
 
         shared_candidate_runtime_refs_total = self.shared_candidate_runtime_refs_total
@@ -132,7 +124,6 @@ class InferenceRouterAnalytics:
                 "model_breakdown": model_breakdown,
                 "decision_breakdown": decision_breakdown,
                 "status_breakdown": status_breakdown,
-                "shard_breakdown": shard_breakdown,
                 "shared_candidate_runtime_status": shared_candidate_runtime_status,
                 "shared_candidate_runtime_refs_total": shared_candidate_runtime_refs_total,
                 "shared_candidate_runtime_refs_included": shared_candidate_runtime_refs_included,
@@ -199,15 +190,6 @@ class InferenceRouterAnalytics:
 
             status_breakdown.append(status_breakdown_item)
 
-        shard_breakdown = []
-        _shard_breakdown = d.pop("shard_breakdown")
-        for shard_breakdown_item_data in _shard_breakdown:
-            shard_breakdown_item = InferenceRouterAnalyticsBreakdown.from_dict(
-                shard_breakdown_item_data
-            )
-
-            shard_breakdown.append(shard_breakdown_item)
-
         shared_candidate_runtime_status = (
             InferenceRouterAnalyticsSharedCandidateRuntimeStatus(
                 d.pop("shared_candidate_runtime_status")
@@ -262,7 +244,6 @@ class InferenceRouterAnalytics:
             model_breakdown=model_breakdown,
             decision_breakdown=decision_breakdown,
             status_breakdown=status_breakdown,
-            shard_breakdown=shard_breakdown,
             shared_candidate_runtime_status=shared_candidate_runtime_status,
             shared_candidate_runtime_refs_total=shared_candidate_runtime_refs_total,
             shared_candidate_runtime_refs_included=shared_candidate_runtime_refs_included,

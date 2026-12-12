@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -37,12 +37,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | InferenceRouter | None:
-    if response.status_code == 202:
-        response_202 = InferenceRouter.from_dict(response.json())
+    if response.status_code == 200:
+        response_200 = InferenceRouter.from_dict(response.json())
 
-        return response_202
+        return response_200
 
     if response.status_code == 400:
         response_400 = Error.from_dict(response.json())
@@ -66,7 +66,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | InferenceRouter]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -83,9 +83,9 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: PublishInferenceRouterBody,
 ) -> Response[Error | InferenceRouter]:
-    """Submit a draft revision for controller activation
+    """Publish a draft revision
 
-     The existing active revision remains routable until acknowledgement.
+     The draft becomes the active revision immediately.
 
     Args:
         workspace_id (str):
@@ -94,7 +94,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | InferenceRouter]
@@ -120,9 +120,9 @@ def sync(
     client: AuthenticatedClient | Client,
     body: PublishInferenceRouterBody,
 ) -> Error | InferenceRouter | None:
-    """Submit a draft revision for controller activation
+    """Publish a draft revision
 
-     The existing active revision remains routable until acknowledgement.
+     The draft becomes the active revision immediately.
 
     Args:
         workspace_id (str):
@@ -131,7 +131,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | InferenceRouter
@@ -152,9 +152,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: PublishInferenceRouterBody,
 ) -> Response[Error | InferenceRouter]:
-    """Submit a draft revision for controller activation
+    """Publish a draft revision
 
-     The existing active revision remains routable until acknowledgement.
+     The draft becomes the active revision immediately.
 
     Args:
         workspace_id (str):
@@ -163,7 +163,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | InferenceRouter]
@@ -187,9 +187,9 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: PublishInferenceRouterBody,
 ) -> Error | InferenceRouter | None:
-    """Submit a draft revision for controller activation
+    """Publish a draft revision
 
-     The existing active revision remains routable until acknowledgement.
+     The draft becomes the active revision immediately.
 
     Args:
         workspace_id (str):
@@ -198,7 +198,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | InferenceRouter
